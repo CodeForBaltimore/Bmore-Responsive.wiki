@@ -1,0 +1,139 @@
+# Roadmap for 2.0.0 Release
+
+## New Functionality
+
+### REST Request Validation
+
+Need to add REST validation (for example, using [express-openapi-validate](https://www.npmjs.com/package/express-openapi-validate); see https://dzone.com/articles/apis-with-nodejs-and-express-automatically-validat for more details)
+
+
+## Resources
+
+All APIs are prototyped on the `epic/api-2.0.0` branch.
+
+API resources will be as follows:
+  - `/health`: Health API for the application
+  - `/security`: User authentication (token generation, etc.)
+  - `/roles`: Defines privilege sets within the application
+  - `/users`: Manages users
+  - `/role-grants`: Controls which users have what privileges
+  - `/entity-types`: Manages entity classification
+  - `/entities`: Manages entities (facilities of some sort)
+  - `/contacts`: Manages contacts
+  - `/contact-association-types`: Manages association classification
+  - `/contact-associations`: Manages associations between a contact and one or more entities
+
+### Health
+
+The health API will be implemented to match the prototyped API. Additional checks can be added over time as needed.
+
+**NOTE:** To minimize maintenance, we may want to look into a framework such as [@financial-times/health-check](https://www.npmjs.com/package/@financial-times/health-check) or [endoscope](https://www.npmjs.com/package/endoscope).
+
+### Security
+
+The `/security` endpoints are used to obtain a JSON web token (JWT). The token may have the roles associated with the authentication; currently, a valid JWT is sufficient.
+
+The authentication model will need to include verification of the authenticated "user" (either a system user or a contact).
+
+We may need to update the JWT content to omit role information, as roles can be revoked while the JWT is still valid; we should also review the overall JWT content to see what we want to add to the structure and such - there may be a way to handle the non-user access for checkins and such.
+
+JWTs can be generated for system users and by e-mail address (for contacts). The roles granted 
+
+### Roles
+
+Roles are defined as one or more permissions for the application APIs. Each permission specifies an endpoint and one or more HTTP methods for that endpoint (**Note:** Need to have a concrete way to map endpoints with path parameters - maybe regex?).
+
+Roles are intended to be fine-grained, and limited to specific areas (read user information, administer users, etc.). If possible, we should limit the number of roles using an aggregation-like mechanism, where having the role that allows user administration automatically grants the roles related to read-only user endpoints. This minimizes duplication and allows roles to be more dynamic.
+
+The `/roles` endpoint allows the retrieval, creation, modification and deletion of roles, and the addition and removal of permissions from roles.
+
+### Users
+
+Users are those API consumers who have their own authentication credentials to the application. They explicitly authenticate, and only have access to the APIs that they are granted. Users are not contacts, and are not associated with entities.
+
+The `/users` endpoint allows retrieval, creation, modification and deletion of users. 
+
+### Role Grants
+
+Any user can have one or more roles granted to them. Those roles allow an authenticated user to access the APIs using the role-specified HTTP methods.
+
+The `/role-grants` endpoint allows the granting of roles to and the revocation of roles from a user or contact.
+
+### Entity Types
+
+Entity types are ad hoc classifications for entities, such as "assisted living" and "long-term care". Types cannot be changed, and cannot be deleted if in use. Entity types can be used to filter the recipient list for outbound e-mail notifications. 
+
+The `/entity-types` endpoint allows allows retrieval, creation, modification and deletion of entity types.
+
+### Entities
+
+An entity represents a real-world location that can be associated with a contact, and which can have check-ins completed. Entities can be used to create the recipient list for outbound e-mail notifications.
+
+The `/entities` endpoint allows allows retrieval, creation, modification and deletion of entities.
+
+### Contacts
+
+Contacts represent real-world people that are the point of contact for one or more entities. Contacts can have different responsibilities (contact association types) for different entities. Contacts can be used to create the recipient list for outbound e-mail notifications.
+
+### Contact Association Types
+
+Contact association types are ad hoc classifications for contact associations, such as such as "administrator" and "primary support". Types cannot be changed, and cannot be deleted if in use. Contact association types can be used to filter the recipient list for outbound e-mail notifications.
+
+The `/contact-association-types` endpoint allows allows retrieval, creation, modification and deletion of entity types.
+
+### Contact Associations
+
+A contact association is a relationship between a contact and an entity. This is a many-to-many relationship, as entities can have multiple contacts, and contacts can be associated with multiple entities.
+
+The `/contact-associations` endpoint allows the creation or removal of entity associations for contact.
+
+## Potential Expansion Points
+
+### Metrics API
+
+Add an API that tracks metrics such as:
+  - Total requests
+  - Average response times
+  - Breakdown by resource/path
+  - Memory & performance characteristics
+
+This is something that would probably be best as a third-party tool we include, rather than writing it from scratch.
+
+## Features TBD
+
+### Questionnaires
+
+A questionnaire is one or more questions (with the potential for multiple-choice or open-ended answers) that can be completed by a contact on behalf of an entity. A questionnaire is usually associated with a check-in.
+
+### Events
+
+An event is a way of grouping check-ins and questionnaire responses for a particular set of circumstances (natural disaster, disease outbreak, etc.).
+
+**TBD:** How are questionnaires associated with events?
+
+### Check-Ins
+
+An entity can report their status at any point in time. This status is usually associated with additional information, such as that obtained via questionnaire.
+
+**TBD:** How are questionnaires associated with check-ins?
+
+### Resource Revision History
+
+There is a potential need for a revision history for the following resources:
+  - Contacts
+  - Users
+  - Events
+  - Entities
+  - Questionnaires
+  - Roles
+  - Role Grants
+
+Revision history will tentatively include:
+  - Modifying user
+  - Modification timestamp
+  - Modification status (created, deleted, modified)
+  - Modified fields (only for modifications; contains field name, original value and modified value)
+
+### CSV Data Extracts
+
+The schema and content needs to be determined for the various types of CSV extracts. There should also be some sort of restriction mechanism to prevent all data being exported by unauthorized users (data leaks).
