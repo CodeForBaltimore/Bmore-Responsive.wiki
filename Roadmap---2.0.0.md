@@ -4,7 +4,7 @@
 
 ### REST Request Validation
 
-Need to add REST validation (for example, using [express-openapi-validate](https://www.npmjs.com/package/express-openapi-validate); see https://dzone.com/articles/apis-with-nodejs-and-express-automatically-validat for more details)
+Need to add REST validation (for example, using [express-openapi-validate](https://www.npmjs.com/package/express-openapi-validate); see [this article](https://dzone.com/articles/apis-with-nodejs-and-express-automatically-validat) for more details)
 
 
 ## Resources
