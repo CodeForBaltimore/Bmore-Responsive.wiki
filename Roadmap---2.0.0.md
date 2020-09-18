@@ -22,6 +22,8 @@ API resources will be as follows:
   - `/contacts`: Manages contacts
   - `/contact-association-types`: Manages association classification
   - `/contact-associations`: Manages associations between a contact and one or more entities
+  - `/email`: Manages e-mail functionality ("blast" e-mail, password reset, etc.)
+  - `/email-templates`: Manages e-mail templates
 
 ### Health
 
@@ -87,6 +89,14 @@ A contact association is a relationship between a contact and an entity. This is
 
 The `/contact-associations` endpoint allows the creation or removal of entity associations for contact.
 
+### E-Mail
+
+The `/email` endpoint allows transmission of e-mail messages for various use cases. The APIs allow selection of the recipients, and will use internally-rendered templates for the message content. Depending on the API, the template may be specific to the invocation, or hard-coded for the use case.
+
+### E-Mail Templating
+
+With a more generic system, the ability to create and modify templates is required. Given that the server side uses [Nunjucks](https://mozilla.github.io/nunjucks/), the API must be implemented to prevent the injection of potentially insecure content into the templates. We may need to switch to something like [Handlebars](https://handlebarsjs.com/).
+
 ## Potential Expansion Points
 
 ### Metrics API
@@ -137,3 +147,10 @@ Revision history will tentatively include:
 ### CSV Data Extracts
 
 The schema and content needs to be determined for the various types of CSV extracts. There should also be some sort of restriction mechanism to prevent all data being exported by unauthorized users (data leaks).
+
+### Internationalization (i18n) / Localization (l10n)
+
+As the intent is to create a more generic CMS, we should evaluate how much internationalization / localization we want to support. Potential areas of impact include:
+  - Application messages
+  - Input filtering/validation
+  - Database design/implementation (field layout, collation, etc.)
