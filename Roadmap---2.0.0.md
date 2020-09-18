@@ -24,6 +24,9 @@ API resources will be as follows:
   - `/contact-associations`: Manages associations between a contact and one or more entities
   - `/email`: Manages e-mail functionality ("blast" e-mail, password reset, etc.)
   - `/email-templates`: Manages e-mail templates
+  - `/events`: Manages event definitions
+  - `/questionnaires`: Manages questionnaires (add/remove questions, support versioning)
+  - `/check-ins`: Allows a contact to "check in" with some level of additional data
 
 ### Health
 
@@ -53,7 +56,7 @@ The `/roles` endpoint allows the retrieval, creation, modification and deletion 
 
 Users are those API consumers who have their own authentication credentials to the application. They explicitly authenticate, and only have access to the APIs that they are granted. Users are not contacts, and are not associated with entities.
 
-The `/users` endpoint allows retrieval, creation, modification and deletion of users. 
+The `/users` endpoint allows retrieval, creation, modification and deletion of users.
 
 ### Role Grants
 
@@ -63,29 +66,29 @@ The `/role-grants` endpoint allows the granting of roles to and the revocation o
 
 ### Entity Types
 
-Entity types are ad hoc classifications for entities, such as "assisted living" and "long-term care". Types cannot be changed, and cannot be deleted if in use. Entity types can be used to filter the recipient list for outbound e-mail notifications. 
+Entity types are ad hoc classifications for entities, such as "assisted living" and "long-term care". Types cannot be changed, and cannot be deleted if in use. Entity types can be used to filter the recipient list for outbound e-mail notifications. Entity types may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
 The `/entity-types` endpoint allows allows retrieval, creation, modification and deletion of entity types.
 
 ### Entities
 
-An entity represents a real-world location that can be associated with a contact, and which can have check-ins completed. Entities can be used to create the recipient list for outbound e-mail notifications.
+An entity represents a real-world location that can be associated with a contact, and which can have check-ins completed. Entities can be used to create the recipient list for outbound e-mail notifications. Entities may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
 The `/entities` endpoint allows allows retrieval, creation, modification and deletion of entities.
 
 ### Contacts
 
-Contacts represent real-world people that are the point of contact for one or more entities. Contacts can have different responsibilities (contact association types) for different entities. Contacts can be used to create the recipient list for outbound e-mail notifications.
+Contacts represent real-world people that are the point of contact for one or more entities. Contacts can have different responsibilities (contact association types) for different entities. Contacts can be used to create the recipient list for outbound e-mail notifications. Contacts may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
 ### Contact Association Types
 
-Contact association types are ad hoc classifications for contact associations, such as such as "administrator" and "primary support". Types cannot be changed, and cannot be deleted if in use. Contact association types can be used to filter the recipient list for outbound e-mail notifications.
+Contact association types are ad hoc classifications for contact associations, such as such as "administrator" and "primary support". Types cannot be changed, and cannot be deleted if in use. Contact association types can be used to filter the recipient list for outbound e-mail notifications. Association types may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
 The `/contact-association-types` endpoint allows allows retrieval, creation, modification and deletion of entity types.
 
 ### Contact Associations
 
-A contact association is a relationship between a contact and an entity. This is a many-to-many relationship, as entities can have multiple contacts, and contacts can be associated with multiple entities.
+A contact association is a relationship between a contact and an entity. This is a many-to-many relationship, as entities can have multiple contacts, and contacts can be associated with multiple entities. Associations may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
 The `/contact-associations` endpoint allows the creation or removal of entity associations for contact.
 
@@ -104,6 +107,36 @@ We may need to switch to something like using Markdown for the the templates. We
 Non-Markdown content (like JavaScript or HTML inclusion) must be prohibited.
 
 For variable substitution, we should adopt a JSON-style notation for the substituted fields.
+
+The `/email-templates` endpoint allows creation, retrieval, modification, and removal of e-mail templates.
+
+### Events
+
+Events represent a classification of interactions with the check-in system. Check-ins can be associated with events for classification purposes. Events may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
+
+The `/events` endpoint allows creation, retrieval, modification, and removal of event information.
+
+### Questionnaires
+
+Questionnaires are intended to define a set of render-capable question definitions that can be displayed to an end user. Questionnaires may need to support soft deletion for reporting purposes. Modifications should also allow versioning and visibility control of versions.
+
+Questions body text can be up to 1024 characters in length. Answers can be of one of the following forms:
+  - Short text: Free-form text up to 80 characters (should be rendered as a single text input)
+  - Long text: Free-form text from 80 to 1024 characters (should be rendered as multi-line text input)
+  - Checkbox List: Provides multiple fixed options; multiple options may be selected
+  - Option List: Provides multiple fixed options; only a single option may be selected
+
+All question types can be flagged as "required"; the flag defaults to `false`. 
+
+Checkbox and option lists also support a flag to enable an "Other" choice; the flag defaults to `false`. If a question enables this flag, rendering will include an additional "Other" option. If the user chooses that option, an additional short-text field will be enabled for text input that will be included in the answer.
+
+The `/questionnaires` endpoint allows creation, retrieval, modification, and removal of questionnaire information.
+
+### Check-Ins
+
+A check-in is the process of a contact indicating that they have acknowledged the state of their associated entity. Check-ins may be associated with events or questionnaires. Check-ins are always in the context of a contact association.
+
+The `/check-ins` endpoint allows creation and retrieval of check-in information. Reporting may be a separate API as well.
 
 ## Potential Expansion Points
 
