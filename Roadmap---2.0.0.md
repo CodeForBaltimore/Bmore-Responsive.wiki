@@ -91,11 +91,17 @@ The `/contact-associations` endpoint allows the creation or removal of entity as
 
 ### E-Mail
 
+From an implementation perspective, we should look at the transporters for `nodemailer`
+
 The `/email` endpoint allows transmission of e-mail messages for various use cases. The APIs allow selection of the recipients, and will use internally-rendered templates for the message content. Depending on the API, the template may be specific to the invocation, or hard-coded for the use case.
 
 ### E-Mail Templating
 
-With a more generic system, the ability to create and modify templates is required. Given that the server side uses [Nunjucks](https://mozilla.github.io/nunjucks/), the API must be implemented to prevent the injection of potentially insecure content into the templates. We may need to switch to something like [Handlebars](https://handlebarsjs.com/).
+With a more generic system, the ability to create and modify templates is required. Given that the server side uses [Nunjucks](https://mozilla.github.io/nunjucks/), the API must be implemented to prevent the injection of potentially insecure content into the templates. We should also look at other templating engines like [Handlebars](https://handlebarsjs.com/) or [Mustache](https://github.com/janl/mustache.js).
+
+We may need to switch to something like using Markdown for the the templates. We can use [Marked](https://marked.js.org/) as a parser, and render the template into HTML or plain text prior to using the templating engine for substitution. We'd probably still want to use something like [DOMPurify](https://github.com/cure53/DOMPurify) for the generated HTML. To save on the performance hit, we can render the Markdown on template creation/modification, and store the render results. Then all that we need to do at "blast" time is to perform the templating/substitution.
+
+For variable substitution, we should adopt a JSON-style notation for the substituted fields.
 
 ## Potential Expansion Points
 
