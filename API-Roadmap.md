@@ -4,13 +4,6 @@
 
 This page is used to define and collaborate on strategic improvements to be made to the API. Initially this is focused on v2.0.0 but will evolve to describe the order and scope of incremental enhancements to get to v2.0.0 and beyond.
 
-## New Functionality
-
-### REST Request Validation
-
-Need to add REST validation (for example, using [express-openapi-validate](https://www.npmjs.com/package/express-openapi-validate); see [this article](https://dzone.com/articles/apis-with-nodejs-and-express-automatically-validat) for more details)
-
-
 ## Resources
 
 All APIs are prototyped on the `epic/api-2.0.0` branch.
@@ -142,7 +135,11 @@ A check-in is the process of a contact indicating that they have acknowledged th
 
 The `/check-ins` endpoint allows creation and retrieval of check-in information. Reporting may be a separate API as well.
 
-## Potential Expansion Points
+## Potential Expansion Points and Additional Features
+
+### REST Request Validation
+
+Need to add REST validation (for example, using [express-openapi-validate](https://www.npmjs.com/package/express-openapi-validate); see [this article](https://dzone.com/articles/apis-with-nodejs-and-express-automatically-validat) for more details)
 
 ### Metrics API
 
