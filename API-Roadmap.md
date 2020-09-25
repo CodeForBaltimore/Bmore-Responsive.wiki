@@ -115,7 +115,7 @@ The `/email-templates` endpoint allows creation, retrieval, modification, and re
 
 Events represent a classification of interactions with the check-in system. Check-ins can be associated with events for classification purposes. Events may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
-**Note: ** This is not critical for functional parity with v1, so may be deferred to 2.1.
+**Note:** This is not critical for functional parity with v1, so may be deferred to 2.1.
 
 The `/events` endpoint allows creation, retrieval, modification, and removal of event information.
 
@@ -133,13 +133,19 @@ All question types can be flagged as "required"; the flag defaults to `false`.
 
 Checkbox and option lists also support a flag to enable an "Other" choice; the flag defaults to `false`. If a question enables this flag, rendering will include an additional "Other" option. If the user chooses that option, an additional short-text field will be enabled for text input that will be included in the answer.
 
-**Feedback:** We may want to consider a way to defined static text in a questionnaire that is just providing info or guidance to the respondent.  I'd propose that we have a new type of question, that does not allow responses.  
+**Thought:** We may want to consider a way to defined static text in a questionnaire that is just providing info or guidance to the respondent.  I'd propose that we have a new type of question, that does not allow responses.  
+
+**TBD:** How are questionnaires associated with events?
 
 The `/questionnaires` endpoint allows creation, retrieval, modification, and removal of questionnaire information.
 
 ### Check-Ins
 
 A check-in is the process of a contact indicating that they have acknowledged the state of their associated entity. Check-ins may be associated with events or questionnaires. Check-ins are always in the context of a contact association.
+
+**Thought**: We should think through the use case where a Questionnaire is NOT associated with a check-in.  This is NOT the typical use case for the current usage by the City of Baltimore.  Is this needed to handle the case where an entity could proactively provide unprompted input about their status?  Is this to support unstructured data gathering before or instead of pre-defining a structured data need in the form of a Questionnaire.  One alternate approach could be to default to a one long-text question Questionnaire to capture any response without an explicit Questionnaire cited.  This would allow us the ability to assume this relationship always exists without implying the burden of Questionnaire mgmt.
+
+**Thought**: In the case where there is a relationship tot a Questionnaire, should we validate the input?  E.g. reject the answer “blue” to a True/False question.
 
 The `/check-ins` endpoint allows creation and retrieval of check-in information. Reporting may be a separate API as well.
 
@@ -157,25 +163,12 @@ Add an API that tracks metrics such as:
   - Breakdown by resource/path
   - Memory & performance characteristics
 
+**Feedback:** This is great.  Could make v2.1 since this is not currently supported.  Thinking v2.0 should be the minimum needed to get to feature parity with v1.  This will allow us to transition to v2 in PROD sooner.
+
 This is something that would probably be best as a third-party tool we include, rather than writing it from scratch.
 
 ## Features TBD
 
-### Questionnaires
-
-A questionnaire is one or more questions (with the potential for multiple-choice or open-ended answers) that can be completed by a contact on behalf of an entity. A questionnaire is usually associated with a check-in.
-
-### Events
-
-An event is a way of grouping check-ins and questionnaire responses for a particular set of circumstances (natural disaster, disease outbreak, etc.).
-
-**TBD:** How are questionnaires associated with events?
-
-### Check-Ins
-
-An entity can report their status at any point in time. This status is usually associated with additional information, such as that obtained via questionnaire.
-
-**TBD:** How are questionnaires associated with check-ins?
 
 ### Resource Revision History
 
@@ -198,9 +191,13 @@ Revision history will tentatively include:
 
 The schema and content needs to be determined for the various types of CSV extracts. There should also be some sort of restriction mechanism to prevent all data being exported by unauthorized users (data leaks).
 
+**Feedback:** We should prioritize this for v2.0 or 2.0.1 specifically for the retrieval of check in data in a way that genetically maps question responses to columns in the CSV. 
+
 ### Internationalization (i18n) / Localization (l10n)
 
 As the intent is to create a more generic CMS, we should evaluate how much internationalization / localization we want to support. Potential areas of impact include:
   - Application messages
   - Input filtering/validation
   - Database design/implementation (field layout, collation, etc.)
+
+**Feedback:** This is not urgent and can be post 2.0.0
