@@ -115,6 +115,8 @@ The `/email-templates` endpoint allows creation, retrieval, modification, and re
 
 Events represent a classification of interactions with the check-in system. Check-ins can be associated with events for classification purposes. Events may need to support soft deletion for reporting purposes. This may also change behavior to allow re-creation.
 
+**Note: ** This is not critical for functional parity with v1, so may be deferred to 2.1.
+
 The `/events` endpoint allows creation, retrieval, modification, and removal of event information.
 
 ### Questionnaires
@@ -130,6 +132,8 @@ Questions body text can be up to 1024 characters in length. Answers can be of on
 All question types can be flagged as "required"; the flag defaults to `false`. 
 
 Checkbox and option lists also support a flag to enable an "Other" choice; the flag defaults to `false`. If a question enables this flag, rendering will include an additional "Other" option. If the user chooses that option, an additional short-text field will be enabled for text input that will be included in the answer.
+
+**Feedback:** We may want to consider a way to defined static text in a questionnaire that is just providing info or guidance to the respondent.  I'd propose that we have a new type of question, that does not allow responses.  
 
 The `/questionnaires` endpoint allows creation, retrieval, modification, and removal of questionnaire information.
 
