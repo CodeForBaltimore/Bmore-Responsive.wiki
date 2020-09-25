@@ -99,11 +99,15 @@ The `/email` endpoint allows transmission of e-mail messages for various use cas
 
 With a more generic system, the ability to create and modify templates is required. Given that the server side uses [Nunjucks](https://mozilla.github.io/nunjucks/), the API must be implemented to prevent the injection of potentially insecure content into the templates. We should also look at other templating engines like [Handlebars](https://handlebarsjs.com/) or [Mustache](https://github.com/janl/mustache.js).
 
+We'll want to support a variable/placeholder in templates that allows the author to specify that the user should see a self-check in link/button.  The template would need to reference a questionnaire and would render with an embedded token in the URL.  This will allow functional parity with v1 where the email content/embedded tokens are already supported.
+
 We may need to switch to something like using Markdown for the the templates. We can use [Marked](https://marked.js.org/) as a parser, and [render the template into HTML or plain text](https://stribny.name/blog/2018/10/convert-markdown-text-to-html-and-to-plaintext-in-javascript) prior to using the templating engine for substitution. We'd probably still want to use something like [DOMPurify](https://github.com/cure53/DOMPurify) for the generated HTML. To save on the performance hit, we can render the Markdown on template creation/modification, and store the render results. Then all that we need to do at "blast" time is to perform the templating/substitution.
 
 Non-Markdown content (like JavaScript or HTML inclusion) must be prohibited.
 
 For variable substitution, we should adopt a JSON-style notation for the substituted fields.
+
+**Question:** We know SMS texting support is likely coming as a request.  Should we make this endpoint a generic messaging solution OR have a separate endpoint for SMS?
 
 The `/email-templates` endpoint allows creation, retrieval, modification, and removal of e-mail templates.
 
