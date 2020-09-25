@@ -1,4 +1,8 @@
-# Roadmap for 2.0.0 Release
+# Roadmap for future API Functionality
+
+## Purpose
+
+This page is used to define and collaborate on strategic improvements to be made to the API. Initially this is focused on v2.0.0 but will evolve to describe the order and scope of incremental enhancements to get to v2.0.0 and beyond.
 
 ## New Functionality
 
