@@ -173,6 +173,8 @@ This is something that would probably be best as a third-party tool we include, 
 
 **ToDo:** We need to nail down how API version will be exposed to the caller.  Suggestion is to use route versioning for major versions.  All endpoints described above would include "/v2/" in their route.  Additionally, we should align on how to align the swagger docs. If we have v1 and v2 supported concurrently in any fashion I'd suggest that we have separate swagger docs/contracts, one for each version.  
 
+### Bootstrapping roles data
+**ToDo:** Thinking it’ll be a good idea to deliver a script, postman collection or other resource that can boot-strap with a recommended starter set of roles and permissions. 
 
 ### Resource Revision History
 
