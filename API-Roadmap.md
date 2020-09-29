@@ -169,6 +169,10 @@ This is something that would probably be best as a third-party tool we include, 
 
 ## Features TBD
 
+### API Versioning
+
+**Question:** We need to nail down how API version will be exposed to the caller.  Suggestion is to use route versioning for major versions.  All endpoints described above would include "/v2/" in their route.
+
 
 ### Resource Revision History
 
