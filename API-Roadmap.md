@@ -1,4 +1,4 @@
-# Roadmap for future API Functionality
+# Roadmap for Future API Functionality
 
 ## Purpose
 
@@ -123,11 +123,14 @@ The `/events` endpoint allows creation, retrieval, modification, and removal of 
 
 Questionnaires are intended to define a set of render-capable question definitions that can be displayed to an end user. Questionnaires may need to support soft deletion for reporting purposes. Modifications should also allow versioning and visibility control of versions.
 
-Questions body text can be up to 1024 characters in length. Answers can be of one of the following forms:
+Question body text can be up to 1024 characters in length. Answers can be of one of the following forms:
   - Short text: Free-form text up to 80 characters (should be rendered as a single text input)
   - Long text: Free-form text from 80 to 1024 characters (should be rendered as multi-line text input)
   - Checkbox List: Provides multiple fixed options; multiple options may be selected
   - Option List: Provides multiple fixed options; only a single option may be selected
+  - Yes/No: Provides a simple choice rendered as a single checkbox
+
+Questionnaires also need to be able to provide optional guidance/explanations for the overall content, and for each question.
 
 All question types can be flagged as "required"; the flag defaults to `false`. 
 
